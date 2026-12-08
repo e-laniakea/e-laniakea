@@ -1,6 +1,6 @@
 # Hi, I'm Laniakeae 👋
 
-AI + FPGA | UCASer | EE
+AI + FPGA | UCASer | INTP
 
 🚀 Building the future in public
 
