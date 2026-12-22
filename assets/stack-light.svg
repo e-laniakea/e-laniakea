@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="100%" role="img" aria-label="FPGA Algorithms, DSP, Video Processing and Indie Engineering Matrix">
+  <defs>
+    <linearGradient id="cardBgL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="bridgeGradL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    @keyframes busRight {
+      to { stroke-dashoffset: -36; }
+    }
+    @keyframes busLeft {
+      to { stroke-dashoffset: 36; }
+    }
+    .flow-r { stroke-dasharray: 5 7; animation: busRight 1.4s linear infinite; }
+    .flow-l { stroke-dasharray: 5 7; animation: busLeft 1.4s linear infinite; }
+  </style>
+
+  <rect x="1" y="1" width="898" height="218" rx="14" fill="url(#cardBgL)" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- Left Panel -->
+  <rect x="18" y="18" width="380" height="184" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="34" y="42" class="mono" font-size="11.5" font-weight="700" fill="#0284c7" letter-spacing="0.4">⚡ CORE // DSP · VIDEO/IMAGE · FPGA</text>
+  <line x1="34" y1="52" x2="382" y2="52" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g class="mono" font-size="11">
+    <rect x="34" y="64" width="154" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="44" y="79" fill="#1d4ed8" font-weight="600">Digital Signal Proc</text>
+    <text x="198" y="79" class="sans" font-size="11.5" fill="#475569">Streaming FFT/IFFT · CORDIC</text>
+
+    <rect x="34" y="94" width="154" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="44" y="109" fill="#1d4ed8" font-weight="600">Video &amp; Image Algo</text>
+    <text x="198" y="109" class="sans" font-size="11.5" fill="#475569">Affine Rotate · Bilinear Zoom</text>
+
+    <rect x="34" y="124" width="154" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="44" y="139" fill="#1d4ed8" font-weight="600">Parameterized RTL</text>
+    <text x="198" y="139" class="sans" font-size="11.5" fill="#475569">AXI4-Stream · Async FIFO · IP</text>
+
+    <rect x="34" y="154" width="154" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+    <text x="44" y="169" fill="#1d4ed8" font-weight="600">UVM 1.2 &amp; DO-254</text>
+    <text x="198" y="169" class="sans" font-size="11.5" fill="#475569">Fault-Injection · MATLAB Ref</text>
+  </g>
+
+  <!-- Center Bridge -->
+  <g>
+    <rect x="408" y="68" width="84" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="450" y="96" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#312e81">BUILDER</text>
+    <text x="450" y="112" text-anchor="middle" class="mono" font-size="8.5" fill="#0284c7">DSP &amp; ISP</text>
+    <text x="450" y="126" text-anchor="middle" class="mono" font-size="8.5" fill="#4f46e5">RTL Core</text>
+    <text x="450" y="140" text-anchor="middle" class="mono" font-size="8.5" fill="#059669">AI-Driven</text>
+
+    <line x1="398" y1="50" x2="502" y2="50" stroke="url(#bridgeGradL)" stroke-width="1.8" class="flow-r"/>
+    <line x1="398" y1="170" x2="502" y2="170" stroke="url(#bridgeGradL)" stroke-width="1.8" class="flow-l"/>
+  </g>
+
+  <!-- Right Panel -->
+  <rect x="502" y="18" width="380" height="184" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="518" y="42" class="mono" font-size="11.5" font-weight="700" fill="#059669" letter-spacing="0.4">🚀 INDIE // AI-ASSISTED PRODUCTS</text>
+  <line x1="518" y1="52" x2="866" y2="52" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g class="mono" font-size="11">
+    <rect x="518" y="64" width="154" height="22" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+    <text x="528" y="79" fill="#047857" font-weight="600">AI-Powered Workflow</text>
+    <text x="682" y="79" class="sans" font-size="11.5" fill="#475569">Rapid Full-Stack Shipping</text>
+
+    <rect x="518" y="94" width="154" height="22" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+    <text x="528" y="109" fill="#047857" font-weight="600">Live Indie Platform</text>
+    <text x="682" y="109" class="sans" font-size="11.5" fill="#475569">vps0.cc · Deals &amp; Reviews</text>
+
+    <rect x="518" y="124" width="154" height="22" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+    <text x="528" y="139" fill="#047857" font-weight="600">Open Data Engine</text>
+    <text x="682" y="139" class="sans" font-size="11.5" fill="#475569">542+ Providers · 13.6k Plans</text>
+
+    <rect x="518" y="154" width="154" height="22" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+    <text x="528" y="169" fill="#047857" font-weight="600">CLI &amp; Actions CI</text>
+    <text x="682" y="169" class="sans" font-size="11.5" fill="#475569">curl vps0.cc/ip · Stock Bot</text>
+  </g>
+</svg>
