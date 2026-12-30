@@ -160,7 +160,7 @@
     <text x="540" y="111" fill="#a5b4fc">  [ISP] Affine Rot · Bilinear Zoom</text>
     <text x="540" y="129" fill="#34d399">  [UVM] UVM 1.2 PASS (0 Violations)</text>
     <text x="540" y="156"><tspan fill="#34d399" font-weight="700">❯</tspan><tspan fill="#f8fafc"> curl -sL vps0.cc/ip</tspan></text>
-    <text x="540" y="174" fill="#94a3b8">  [WEB] 542+ VPS Index &amp; IP Purity</text>
+    <text x="540" y="174" fill="#94a3b8">  [WEB] 490+ VPS Index &amp; IP Purity</text>
     <text x="540" y="202"><tspan fill="#34d399" font-weight="700">❯</tspan><tspan fill="#f8fafc"> echo $MISSION</tspan></text>
     <text x="540" y="221" fill="#fbbf24">  "Building the future in public"</text>
     <rect class="cur" x="768" y="210" width="7" height="13" rx="1" fill="#38bdf8"/>

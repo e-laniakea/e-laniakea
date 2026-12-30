@@ -611,7 +611,7 @@ def render_stack_svg(theme_id: str, mode: str, tokens: Dict[str, str]) -> str:
 
     <rect x="518" y="124" width="154" height="22" rx="5" fill="{p['sRPillBg']}" stroke="{p['sRPillBd']}" stroke-width="0.9"/>
     <text x="528" y="139" fill="{p['sRPillTxt']}" font-weight="{fw}">Open Data Engine</text>
-    <text x="682" y="139" class="sans" font-size="11.5" fill="{p['sDesc']}">542+ Providers · 13.6k Plans</text>
+    <text x="682" y="139" class="sans" font-size="11.5" fill="{p['sDesc']}">490+ Providers · 15.2k Plans</text>
 
     <rect x="518" y="154" width="154" height="22" rx="5" fill="{p['sRPillBg']}" stroke="{p['sRPillBd']}" stroke-width="0.9"/>
     <text x="528" y="169" fill="{p['sRPillTxt']}" font-weight="{fw}">CLI &amp; Actions CI</text>
@@ -626,7 +626,7 @@ def render_badges_md(theme_id: str) -> str:
     return "\n".join(
         [
             f"[![VPS0.cc](https://img.shields.io/badge/Live_Platform-vps0.cc-{c['vps0']}?style=flat-square&logo=cloudflare&logoColor=white)](https://vps0.cc/)",
-            f"[![VPS Stock Index](https://img.shields.io/badge/VPS_Index-542+_Providers_%C2%B7_13.6k_Plans-{c['index']}?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/e-laniakea/awesome-vps-stock)",
+            f"[![VPS Stock Index](https://img.shields.io/badge/VPS_Index-490+_Providers_%C2%B7_15.2k_Plans-{c['index']}?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/e-laniakea/awesome-vps-stock)",
             f"[![Blog](https://img.shields.io/badge/Blog-LANIAKEA-{c['blog']}?style=flat-square&logo=hugo&logoColor=white)](https://e-laniakea.github.io/)",
             f"[![X (Twitter)](https://img.shields.io/badge/X-@laniakea__ee-{c['x']}?style=flat-square&logo=x&logoColor=white)](https://x.com/laniakea_ee)",
             f"[![Contact](https://img.shields.io/badge/Contact-Get_in_Touch-{c['contact']}?style=flat-square&logo=telegram&logoColor=white)](https://t.co/Qjet2tPGUO)",
