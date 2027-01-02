@@ -1,9 +1,9 @@
-name: Seasonal Profile Theme & Contribution Snake
+name: Seasonal Profile Theme
 
 on:
   schedule:
-    # Twice daily at 00:05 and 12:05 Asia/Shanghai (UTC+8)
-    - cron: "5 4,16 * * *"
+    # Daily at 00:05 Asia/Shanghai (UTC+8) = 16:05 UTC
+    - cron: "5 16 * * *"
   workflow_dispatch:
     inputs:
       theme:
@@ -41,7 +41,7 @@ concurrency:
 jobs:
   update-profile:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -52,27 +52,11 @@ jobs:
           python3 scripts/build_profile.py --check-all
           python3 scripts/build_profile.py --theme "${{ github.event.inputs.theme || 'auto' }}"
 
-      - name: Generate themed Contribution Snake SVGs
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?${{ steps.theme.outputs.snake_light_query }}
-            dist/github-snake-dark.svg?${{ steps.theme.outputs.snake_dark_query }}
-
-      - name: Push snake SVGs to output branch
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Commit updated seasonal SVGs & README to main (if changed)
+      - name: Commit updated seasonal Hero SVGs & README to main (if changed)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/hero-dark.svg assets/hero-light.svg assets/stack-dark.svg assets/stack-light.svg README.md
+          git add assets/hero-dark.svg assets/hero-light.svg README.md
           if git diff --cached --quiet; then
             echo "No theme changes on main."
           else

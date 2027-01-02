@@ -622,28 +622,15 @@ def render_stack_svg(theme_id: str, mode: str, tokens: Dict[str, str]) -> str:
 
 
 def render_badges_md(theme_id: str) -> str:
-    c = THEMES[theme_id]["badge_colors"]
+    accent = THEMES[theme_id]["badge_colors"]["vps0"]
     return "\n".join(
         [
-            f"[![VPS0.cc](https://img.shields.io/badge/Live_Platform-vps0.cc-{c['vps0']}?style=flat-square&logo=cloudflare&logoColor=white)](https://vps0.cc/)",
-            f"[![VPS Stock Index](https://img.shields.io/badge/VPS_Index-490+_Providers_%C2%B7_15.2k_Plans-{c['index']}?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/e-laniakea/awesome-vps-stock)",
-            f"[![Blog](https://img.shields.io/badge/Blog-LANIAKEA-{c['blog']}?style=flat-square&logo=hugo&logoColor=white)](https://e-laniakea.github.io/)",
-            f"[![X (Twitter)](https://img.shields.io/badge/X-@laniakea__ee-{c['x']}?style=flat-square&logo=x&logoColor=white)](https://x.com/laniakea_ee)",
-            f"[![Contact](https://img.shields.io/badge/Contact-Get_in_Touch-{c['contact']}?style=flat-square&logo=telegram&logoColor=white)](https://t.co/Qjet2tPGUO)",
+            f"[![VPS0.cc](https://img.shields.io/badge/Live_Platform-vps0.cc-{accent}?style=flat-square&labelColor=475569&logo=cloudflare&logoColor=white)](https://vps0.cc/)",
+            "[![VPS Stock Index](https://img.shields.io/badge/VPS_Index-490+_%C2%B7_15.2k_Plans-334155?style=flat-square&labelColor=475569&logo=githubactions&logoColor=white)](https://github.com/e-laniakea/awesome-vps-stock)",
+            "[![Blog](https://img.shields.io/badge/Blog-LANIAKEA-334155?style=flat-square&labelColor=475569&logo=hugo&logoColor=white)](https://e-laniakea.github.io/)",
+            "[![X (Twitter)](https://img.shields.io/badge/X-@laniakea__ee-1e293b?style=flat-square&labelColor=475569&logo=x&logoColor=white)](https://x.com/laniakea_ee)",
+            "[![Contact](https://img.shields.io/badge/Contact-Telegram-1e293b?style=flat-square&labelColor=475569&logo=telegram&logoColor=white)](https://t.co/Qjet2tPGUO)",
         ]
-    )
-
-
-def render_snake_md(theme_id: str) -> str:
-    q = f"?theme={theme_id}"
-    return (
-        '<div align="center">\n'
-        "  <picture>\n"
-        f'    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/e-laniakea/e-laniakea/output/github-snake-dark.svg{q}" />\n'
-        f'    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/e-laniakea/e-laniakea/output/github-snake.svg{q}" />\n'
-        f'    <img alt="GitHub Contribution Grid Snake ({theme_id})" src="https://raw.githubusercontent.com/e-laniakea/e-laniakea/output/github-snake-dark.svg{q}" width="100%" />\n'
-        "  </picture>\n"
-        "</div>"
     )
 
 
@@ -651,7 +638,6 @@ def update_readme(readme_path: Path, theme_id: str) -> None:
     content = readme_path.read_text(encoding="utf-8")
 
     badges_block = f"<!-- SEASONAL_BADGES_START -->\n{render_badges_md(theme_id)}\n<!-- SEASONAL_BADGES_END -->"
-    snake_block = f"<!-- SEASONAL_SNAKE_START -->\n{render_snake_md(theme_id)}\n<!-- SEASONAL_SNAKE_END -->"
 
     content, n1 = re.subn(
         r"<!-- SEASONAL_BADGES_START -->.*?<!-- SEASONAL_BADGES_END -->",
@@ -660,16 +646,9 @@ def update_readme(readme_path: Path, theme_id: str) -> None:
         count=1,
         flags=re.DOTALL,
     )
-    content, n2 = re.subn(
-        r"<!-- SEASONAL_SNAKE_START -->.*?<!-- SEASONAL_SNAKE_END -->",
-        snake_block,
-        content,
-        count=1,
-        flags=re.DOTALL,
-    )
-    if n1 != 1 or n2 != 1:
+    if n1 != 1:
         raise RuntimeError(
-            f"README.md is missing seasonal marker blocks (badges={n1}, snake={n2})."
+            f"README.md is missing SEASONAL_BADGES marker block (found={n1})."
         )
 
     readme_path.write_text(content, encoding="utf-8", newline="\n")
@@ -745,23 +724,21 @@ def run_self_tests() -> None:
         got_theme, _ = resolve_theme(gdate, "auto")
         assert got_theme == want_theme, f"Theme mismatch on {gdate}: got {got_theme}, want {want_theme}"
 
-    # 3. Verify strict XML validity for all 11 themes x 2 modes x 2 SVGs = 44 SVGs
+    # 3. Verify strict XML validity for all 11 themes x 2 modes = 22 Hero SVGs
     checked = 0
     banned_re = re.compile(r"artix|ov5640|xc7a|silicon-to-cloud", re.IGNORECASE)
     for tid in THEMES:
         _, toks = resolve_theme(date(2026, 12, 31), tid)
         for m in ("dark", "light"):
             h = render_hero_svg(tid, m, toks)
-            s = render_stack_svg(tid, m, toks)
             ET.fromstring(h)
-            ET.fromstring(s)
-            assert not banned_re.search(h + s), f"Banned identifier in {tid}/{m}"
-            checked += 2
-    print(f"ALL SELF-TESTS PASSED: 28 lunar dates, {len(calendar_checks)} calendar rules, {checked} SVGs valid XML.")
+            assert not banned_re.search(h), f"Banned identifier in {tid}/{m}"
+            checked += 1
+    print(f"ALL SELF-TESTS PASSED: 28 lunar dates, {len(calendar_checks)} calendar rules, {checked} Hero SVGs valid XML.")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build seasonal GitHub Profile assets & README.")
+    parser = argparse.ArgumentParser(description="Build seasonal GitHub Profile Hero SVGs & README.")
     parser.add_argument("--theme", default="auto", help="Theme ID or 'auto'")
     parser.add_argument("--date", default="", help="Override CST date (YYYY-MM-DD) for testing")
     parser.add_argument("--check-all", action="store_true", help="Run full lunar, calendar, and XML validation tests")
@@ -784,27 +761,19 @@ def main() -> int:
 
     for mode in ("dark", "light"):
         hero_svg = render_hero_svg(theme_id, mode, tokens)
-        stack_svg = render_stack_svg(theme_id, mode, tokens)
         ET.fromstring(hero_svg)
-        ET.fromstring(stack_svg)
         (assets_dir / f"hero-{mode}.svg").write_text(hero_svg, encoding="utf-8", newline="\n")
-        (assets_dir / f"stack-{mode}.svg").write_text(stack_svg, encoding="utf-8", newline="\n")
 
     update_readme(REPO_ROOT / "README.md", theme_id)
 
-    light_q, dark_q = snake_queries(theme_id)
     print(f"CST Date      : {target_date.isoformat()}")
     print(f"Active Theme  : {theme_id} ({theme_meta['label']})")
-    print(f"Snake Light   : {light_q}")
-    print(f"Snake Dark    : {dark_q}")
 
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:
         with open(gh_out, "a", encoding="utf-8", newline="\n") as f:
             f.write(f"theme_id={theme_id}\n")
             f.write(f"theme_label={theme_meta['label']}\n")
-            f.write(f"snake_light_query={light_q}\n")
-            f.write(f"snake_dark_query={dark_q}\n")
 
     return 0
 
